@@ -1,0 +1,163 @@
+21:01:06 | INFO   | data_pipeline | 
+Loading existing data from: data/yf_SPY_15y_20261221.parquet
+21:01:07 | INFO   | feature_filtering | Selected Features (23): Index(['Close_to_EMA_9', 'Close_to_EMA_26', 'EMA_9_to_EMA_26',
+       'SMA_9_to_SMA_12', 'SMA_9_to_SMA_26', 'MACD_signal_relative',
+       'MACD_histogram_relative', 'MACD_slope', 'RSI_5', 'RSI_9',
+       'RSI_14_above_70', 'RSI_14_below_30', 'RSI_14_change', 'LogReturns_3',
+       'LogReturns_5', 'LogReturns_10', 'PctReturn_15', 'Range_relative',
+       'Body_relative', 'Open_log_diff', 'High_log_diff', 'Low_log_diff',
+       'Volume_log_diff'],
+      dtype='str', name='Price')
+21:01:18 | INFO   | modeling | XGBoost              | Best CV score: -0.007200 | Train MAE: 0.006684 | 
+21:01:27 | INFO   | modeling | HistGradientBoosting | Best CV score: -0.007177 | Train MAE: 0.005363 | 
+21:01:45 | INFO   | modeling | RandomForest         | Best CV score: -0.007193 | Train MAE: 0.006001 | 
+21:01:54 | INFO   | modeling | ExtraTrees           | Best CV score: -0.007159 | Train MAE: 0.004689 | 
+21:02:05 | INFO   | modeling | GradientBoosting     | Best CV score: -0.007198 | Train MAE: 0.006338 | 
+21:02:05 | INFO   | modeling | Ridge                | Best CV score: -0.007115 | Train MAE: 0.006821 | 
+21:02:05 | INFO   | modeling | ElasticNet           | Best CV score: -0.007131 | Train MAE: 0.006868 | 
+21:02:05 | INFO   | modeling | Ridge: CV=-0.007115, Params={'model__tol': 0.0001, 'model__solver': 'auto', 'model__fit_intercept': True, 'model__alpha': 10.0}
+21:02:05 | INFO   | modeling | ElasticNet: CV=-0.007131, Params={'model__tol': 1e-05, 'model__positive': False, 'model__max_iter': 10000, 'model__l1_ratio': 0.95, 'model__fit_intercept': True, 'model__alpha': 0.0001}
+21:02:05 | INFO   | modeling | ExtraTrees: CV=-0.007159, Params={'n_estimators': 800, 'min_samples_split': 5, 'min_samples_leaf': 5, 'max_features': 0.5, 'max_depth': 20, 'bootstrap': False}
+21:02:05 | INFO   | modeling | HistGradientBoosting: CV=-0.007177, Params={'min_samples_leaf': 50, 'max_leaf_nodes': 63, 'max_iter': 100, 'learning_rate': 0.03, 'l2_regularization': 1.0}
+21:02:25 | INFO   | feature_filtering | Ridge (11 features): ['SMA_9_to_SMA_26', 'RSI_5', 'RSI_9', 'RSI_14_change', 'LogReturns_5', 'RSI_14_below_30', 'MACD_histogram_relative', 'MACD_slope', 'MACD_signal_relative', 'Open_log_diff', 'Low_log_diff']
+21:02:25 | INFO   | feature_filtering | ElasticNet (7 features): ['RSI_5', 'MACD_histogram_relative', 'RSI_14_change', 'SMA_9_to_SMA_26', 'RSI_9', 'RSI_14_below_30', 'LogReturns_5']
+21:02:25 | INFO   | feature_filtering | ExtraTrees (10 features): ['RSI_9', 'RSI_14_below_30', 'Close_to_EMA_26', 'SMA_9_to_SMA_26', 'LogReturns_5', 'MACD_signal_relative', 'RSI_14_change', 'PctReturn_15', 'Low_log_diff', 'Body_relative']
+21:02:25 | INFO   | feature_filtering | HistGradientBoosting (6 features): ['Close_to_EMA_26', 'SMA_9_to_SMA_26', 'RSI_9', 'LogReturns_5', 'RSI_5', 'RSI_14_change']
+21:02:25 | INFO   | modeling | Ridge                | MAE: 0.012320 | n_features: 11
+21:02:25 | INFO   | modeling | ElasticNet           | MAE: 0.012349 | n_features: 7
+21:02:26 | INFO   | modeling | ExtraTrees           | MAE: 0.011762 | n_features: 10
+21:02:26 | INFO   | modeling | HistGradientBoosting | MAE: 0.011851 | n_features: 6
+21:02:26 | INFO   | __main__ | Best on validation: ExtraTrees (MAE 0.011762)
+21:02:26 | INFO   | __main__ | 
+Test Data Results: 
+21:02:26 | INFO   | feature_filtering | Selected Features (23): Index(['Close_to_EMA_9', 'Close_to_EMA_26', 'EMA_9_to_EMA_26',
+       'SMA_9_to_SMA_12', 'SMA_9_to_SMA_26', 'MACD_signal_relative',
+       'MACD_histogram_relative', 'MACD_slope', 'RSI_5', 'RSI_9',
+       'RSI_14_above_70', 'RSI_14_below_30', 'RSI_14_change', 'LogReturns_3',
+       'LogReturns_5', 'LogReturns_10', 'PctReturn_15', 'Range_relative',
+       'Body_relative', 'Open_log_diff', 'High_log_diff', 'Low_log_diff',
+       'Volume_log_diff'],
+      dtype='str', name='Price')
+21:02:36 | INFO   | modeling | XGBoost              | Best CV score: -0.007935 | Train MAE: 0.006842 | 
+21:02:45 | INFO   | modeling | HistGradientBoosting | Best CV score: -0.007910 | Train MAE: 0.005826 | 
+21:03:08 | INFO   | modeling | RandomForest         | Best CV score: -0.007889 | Train MAE: 0.005828 | 
+21:03:18 | INFO   | modeling | ExtraTrees           | Best CV score: -0.007870 | Train MAE: 0.005148 | 
+21:03:30 | INFO   | modeling | GradientBoosting     | Best CV score: -0.007847 | Train MAE: 0.006727 | 
+21:03:30 | INFO   | modeling | Ridge                | Best CV score: -0.007802 | Train MAE: 0.007332 | 
+21:03:31 | INFO   | modeling | ElasticNet           | Best CV score: -0.007789 | Train MAE: 0.007356 | 
+21:03:31 | INFO   | modeling | ElasticNet: CV=-0.007789, Params={'model__tol': 1e-05, 'model__positive': False, 'model__max_iter': 10000, 'model__l1_ratio': 0.95, 'model__fit_intercept': True, 'model__alpha': 0.0001}
+21:03:31 | INFO   | modeling | Ridge: CV=-0.007802, Params={'model__tol': 0.0001, 'model__solver': 'auto', 'model__fit_intercept': True, 'model__alpha': 10.0}
+21:03:31 | INFO   | modeling | GradientBoosting: CV=-0.007847, Params={'subsample': 1.0, 'n_estimators': 100, 'min_samples_leaf': 5, 'max_depth': 2, 'loss': 'squared_error', 'learning_rate': 0.05}
+21:03:31 | INFO   | modeling | ExtraTrees: CV=-0.007870, Params={'n_estimators': 800, 'min_samples_split': 5, 'min_samples_leaf': 5, 'max_features': 0.5, 'max_depth': 20, 'bootstrap': False}
+21:03:51 | INFO   | feature_filtering | ElasticNet (7 features): ['SMA_9_to_SMA_26', 'RSI_9', 'RSI_14_below_30', 'MACD_histogram_relative', 'RSI_14_change', 'Range_relative', 'LogReturns_5']
+21:03:51 | INFO   | feature_filtering | Ridge (13 features): ['SMA_9_to_SMA_26', 'RSI_9', 'Range_relative', 'LogReturns_5', 'RSI_14_change', 'High_log_diff', 'RSI_5', 'MACD_histogram_relative', 'RSI_14_below_30', 'Body_relative', 'Low_log_diff', 'MACD_signal_relative', 'Open_log_diff']
+21:03:51 | INFO   | feature_filtering | GradientBoosting (8 features): ['MACD_signal_relative', 'LogReturns_5', 'Close_to_EMA_26', 'High_log_diff', 'EMA_9_to_EMA_26', 'RSI_9', 'RSI_14_below_30', 'PctReturn_15']
+21:03:51 | INFO   | feature_filtering | ExtraTrees (8 features): ['RSI_14_below_30', 'LogReturns_5', 'RSI_9', 'Close_to_EMA_26', 'MACD_signal_relative', 'RSI_14_above_70', 'RSI_14_change', 'Range_relative']
+21:03:51 | INFO   | modeling | ElasticNet           | MAE: 0.008139 | n_features: 7
+21:03:51 | INFO   | modeling | Ridge                | MAE: 0.008004 | n_features: 13
+21:03:51 | INFO   | modeling | GradientBoosting     | MAE: 0.008086 | n_features: 8
+21:03:52 | INFO   | modeling | ExtraTrees           | MAE: 0.008063 | n_features: 8
+21:03:52 | INFO   | __main__ | Best on validation: Ridge (MAE 0.008004)
+21:03:52 | INFO   | __main__ | 
+Test Data Results: 
+21:03:52 | INFO   | feature_filtering | Selected Features (23): Index(['Close_to_EMA_9', 'Close_to_EMA_26', 'EMA_9_to_EMA_26',
+       'SMA_9_to_SMA_12', 'SMA_9_to_SMA_26', 'MACD_signal_relative',
+       'MACD_histogram_relative', 'MACD_slope', 'RSI_5', 'RSI_9',
+       'RSI_14_above_70', 'RSI_14_below_30', 'RSI_14_change', 'LogReturns_3',
+       'LogReturns_5', 'LogReturns_10', 'PctReturn_15', 'Range_relative',
+       'Body_relative', 'Open_log_diff', 'High_log_diff', 'Low_log_diff',
+       'Volume_log_diff'],
+      dtype='str', name='Price')
+21:04:02 | INFO   | modeling | XGBoost              | Best CV score: -0.008013 | Train MAE: 0.006627 | 
+21:04:10 | INFO   | modeling | HistGradientBoosting | Best CV score: -0.007964 | Train MAE: 0.005874 | 
+21:04:35 | INFO   | modeling | RandomForest         | Best CV score: -0.007965 | Train MAE: 0.005933 | 
+21:04:44 | INFO   | modeling | ExtraTrees           | Best CV score: -0.007924 | Train MAE: 0.006190 | 
+21:04:56 | INFO   | modeling | GradientBoosting     | Best CV score: -0.007942 | Train MAE: 0.006892 | 
+21:04:56 | INFO   | modeling | Ridge                | Best CV score: -0.007833 | Train MAE: 0.007435 | 
+21:04:56 | INFO   | modeling | ElasticNet           | Best CV score: -0.007867 | Train MAE: 0.007488 | 
+21:04:56 | INFO   | modeling | Ridge: CV=-0.007833, Params={'model__tol': 0.0001, 'model__solver': 'auto', 'model__fit_intercept': True, 'model__alpha': 0.01}
+21:04:56 | INFO   | modeling | ElasticNet: CV=-0.007867, Params={'model__tol': 1e-05, 'model__positive': False, 'model__max_iter': 10000, 'model__l1_ratio': 0.95, 'model__fit_intercept': True, 'model__alpha': 0.0001}
+21:04:56 | INFO   | modeling | ExtraTrees: CV=-0.007924, Params={'n_estimators': 800, 'min_samples_split': 10, 'min_samples_leaf': 2, 'max_features': 0.5, 'max_depth': 10, 'bootstrap': False}
+21:04:56 | INFO   | modeling | GradientBoosting: CV=-0.007942, Params={'subsample': 1.0, 'n_estimators': 100, 'min_samples_leaf': 5, 'max_depth': 2, 'loss': 'squared_error', 'learning_rate': 0.05}
+21:05:17 | INFO   | feature_filtering | Ridge (20 features): ['Close_to_EMA_9', 'MACD_slope', 'Close_to_EMA_26', 'MACD_histogram_relative', 'RSI_9', 'EMA_9_to_EMA_26', 'SMA_9_to_SMA_26', 'MACD_signal_relative', 'Range_relative', 'LogReturns_5', 'RSI_5', 'High_log_diff', 'RSI_14_below_30', 'RSI_14_change', 'PctReturn_15', 'Low_log_diff', 'LogReturns_3', 'Body_relative', 'Open_log_diff', 'Volume_log_diff']
+21:05:17 | INFO   | feature_filtering | ElasticNet (10 features): ['RSI_9', 'Range_relative', 'SMA_9_to_SMA_26', 'RSI_14_below_30', 'MACD_histogram_relative', 'High_log_diff', 'RSI_14_change', 'Low_log_diff', 'Body_relative', 'Open_log_diff']
+21:05:17 | INFO   | feature_filtering | ExtraTrees (13 features): ['RSI_14_below_30', 'LogReturns_5', 'RSI_9', 'Close_to_EMA_26', 'MACD_signal_relative', 'Range_relative', 'RSI_14_change', 'MACD_slope', 'Body_relative', 'High_log_diff', 'Open_log_diff', 'Close_to_EMA_9', 'Low_log_diff']
+21:05:17 | INFO   | feature_filtering | GradientBoosting (9 features): ['LogReturns_5', 'MACD_signal_relative', 'Close_to_EMA_26', 'High_log_diff', 'EMA_9_to_EMA_26', 'RSI_9', 'RSI_14_below_30', 'Range_relative', 'PctReturn_15']
+21:05:17 | INFO   | modeling | Ridge                | MAE: 0.011564 | n_features: 20
+21:05:17 | INFO   | modeling | ElasticNet           | MAE: 0.011818 | n_features: 10
+21:05:18 | INFO   | modeling | ExtraTrees           | MAE: 0.012011 | n_features: 13
+21:05:18 | INFO   | modeling | GradientBoosting     | MAE: 0.012253 | n_features: 9
+21:05:18 | INFO   | __main__ | Best on validation: Ridge (MAE 0.011564)
+21:05:18 | INFO   | __main__ | 
+Test Data Results: 
+21:05:18 | INFO   | feature_filtering | Selected Features (23): Index(['Close_to_EMA_9', 'Close_to_EMA_26', 'EMA_9_to_EMA_26',
+       'SMA_9_to_SMA_12', 'SMA_9_to_SMA_26', 'MACD_signal_relative',
+       'MACD_histogram_relative', 'MACD_slope', 'RSI_5', 'RSI_9',
+       'RSI_14_above_70', 'RSI_14_below_30', 'RSI_14_change', 'LogReturns_3',
+       'LogReturns_5', 'LogReturns_10', 'PctReturn_15', 'Range_relative',
+       'Body_relative', 'Open_log_diff', 'High_log_diff', 'Low_log_diff',
+       'Volume_log_diff'],
+      dtype='str', name='Price')
+21:05:28 | INFO   | modeling | XGBoost              | Best CV score: -0.008562 | Train MAE: 0.007517 | 
+21:05:37 | INFO   | modeling | HistGradientBoosting | Best CV score: -0.008593 | Train MAE: 0.006241 | 
+21:06:10 | INFO   | modeling | RandomForest         | Best CV score: -0.008541 | Train MAE: 0.003720 | 
+21:06:19 | INFO   | modeling | ExtraTrees           | Best CV score: -0.008492 | Train MAE: 0.006510 | 
+21:06:32 | INFO   | modeling | GradientBoosting     | Best CV score: -0.008528 | Train MAE: 0.007396 | 
+21:06:32 | INFO   | modeling | Ridge                | Best CV score: -0.008290 | Train MAE: 0.007866 | 
+21:06:32 | INFO   | modeling | ElasticNet           | Best CV score: -0.008345 | Train MAE: 0.007946 | 
+21:06:32 | INFO   | modeling | Ridge: CV=-0.008290, Params={'model__tol': 0.001, 'model__solver': 'auto', 'model__fit_intercept': True, 'model__alpha': 0.1}
+21:06:32 | INFO   | modeling | ElasticNet: CV=-0.008345, Params={'model__tol': 1e-05, 'model__positive': False, 'model__max_iter': 10000, 'model__l1_ratio': 0.95, 'model__fit_intercept': True, 'model__alpha': 0.0001}
+21:06:32 | INFO   | modeling | ExtraTrees: CV=-0.008492, Params={'n_estimators': 800, 'min_samples_split': 10, 'min_samples_leaf': 2, 'max_features': 0.5, 'max_depth': 10, 'bootstrap': False}
+21:06:32 | INFO   | modeling | GradientBoosting: CV=-0.008528, Params={'subsample': 1.0, 'n_estimators': 100, 'min_samples_leaf': 5, 'max_depth': 2, 'loss': 'squared_error', 'learning_rate': 0.05}
+21:06:54 | INFO   | feature_filtering | Ridge (19 features): ['Close_to_EMA_9', 'MACD_slope', 'Close_to_EMA_26', 'MACD_histogram_relative', 'RSI_9', 'SMA_9_to_SMA_26', 'Range_relative', 'EMA_9_to_EMA_26', 'High_log_diff', 'LogReturns_5', 'Low_log_diff', 'RSI_14_change', 'MACD_signal_relative', 'RSI_14_below_30', 'Open_log_diff', 'RSI_5', 'LogReturns_3', 'SMA_9_to_SMA_12', 'Volume_log_diff']
+21:06:54 | INFO   | feature_filtering | ElasticNet (7 features): ['Range_relative', 'MACD_signal_relative', 'RSI_9', 'SMA_9_to_SMA_26', 'High_log_diff', 'Low_log_diff', 'RSI_14_below_30']
+21:06:54 | INFO   | feature_filtering | ExtraTrees (16 features): ['Close_to_EMA_26', 'RSI_9', 'EMA_9_to_EMA_26', 'LogReturns_5', 'MACD_signal_relative', 'SMA_9_to_SMA_26', 'RSI_14_below_30', 'PctReturn_15', 'RSI_14_change', 'MACD_histogram_relative', 'Range_relative', 'Close_to_EMA_9', 'Body_relative', 'MACD_slope', 'Open_log_diff', 'Low_log_diff']
+21:06:54 | INFO   | feature_filtering | GradientBoosting (11 features): ['Close_to_EMA_26', 'LogReturns_5', 'MACD_signal_relative', 'Open_log_diff', 'PctReturn_15', 'RSI_9', 'EMA_9_to_EMA_26', 'Range_relative', 'LogReturns_3', 'RSI_14_change', 'Close_to_EMA_9']
+21:06:54 | INFO   | modeling | Ridge                | MAE: 0.008663 | n_features: 19
+21:06:54 | INFO   | modeling | ElasticNet           | MAE: 0.008621 | n_features: 7
+21:06:56 | INFO   | modeling | ExtraTrees           | MAE: 0.008681 | n_features: 16
+21:06:56 | INFO   | modeling | GradientBoosting     | MAE: 0.008694 | n_features: 11
+21:06:56 | INFO   | __main__ | Best on validation: ElasticNet (MAE 0.008621)
+21:06:56 | INFO   | __main__ | 
+Test Data Results: 
+21:06:56 | INFO   | feature_filtering | Selected Features (23): Index(['Close_to_EMA_9', 'Close_to_EMA_26', 'EMA_9_to_EMA_26',
+       'SMA_9_to_SMA_12', 'SMA_9_to_SMA_26', 'MACD_signal_relative',
+       'MACD_histogram_relative', 'MACD_slope', 'RSI_5', 'RSI_9',
+       'RSI_14_above_70', 'RSI_14_below_30', 'RSI_14_change', 'LogReturns_3',
+       'LogReturns_5', 'LogReturns_10', 'PctReturn_15', 'Range_relative',
+       'Body_relative', 'Open_log_diff', 'High_log_diff', 'Low_log_diff',
+       'Volume_log_diff'],
+      dtype='str', name='Price')
+21:07:06 | INFO   | modeling | XGBoost              | Best CV score: -0.008699 | Train MAE: 0.007689 | 
+21:07:15 | INFO   | modeling | HistGradientBoosting | Best CV score: -0.008728 | Train MAE: 0.006352 | 
+21:07:51 | INFO   | modeling | RandomForest         | Best CV score: -0.008638 | Train MAE: 0.005676 | 
+21:08:02 | INFO   | modeling | ExtraTrees           | Best CV score: -0.008596 | Train MAE: 0.006190 | 
+21:08:17 | INFO   | modeling | GradientBoosting     | Best CV score: -0.008690 | Train MAE: 0.007604 | 
+21:08:18 | INFO   | modeling | Ridge                | Best CV score: -0.008390 | Train MAE: 0.008042 | 
+21:08:18 | INFO   | modeling | ElasticNet           | Best CV score: -0.008455 | Train MAE: 0.008114 | 
+21:08:18 | INFO   | modeling | Ridge: CV=-0.008390, Params={'model__tol': 0.001, 'model__solver': 'auto', 'model__fit_intercept': True, 'model__alpha': 0.1}
+21:08:18 | INFO   | modeling | ElasticNet: CV=-0.008455, Params={'model__tol': 1e-05, 'model__positive': False, 'model__max_iter': 10000, 'model__l1_ratio': 0.95, 'model__fit_intercept': True, 'model__alpha': 0.0001}
+21:08:18 | INFO   | modeling | ExtraTrees: CV=-0.008596, Params={'n_estimators': 800, 'min_samples_split': 2, 'min_samples_leaf': 1, 'max_features': 0.5, 'max_depth': 10, 'bootstrap': False}
+21:08:18 | INFO   | modeling | RandomForest: CV=-0.008638, Params={'n_estimators': 800, 'min_samples_leaf': 1, 'max_samples': None, 'max_features': 0.5, 'max_depth': 10}
+21:09:04 | INFO   | feature_filtering | Ridge (16 features): ['Close_to_EMA_9', 'MACD_slope', 'Close_to_EMA_26', 'MACD_histogram_relative', 'SMA_9_to_SMA_26', 'EMA_9_to_EMA_26', 'Range_relative', 'RSI_9', 'High_log_diff', 'MACD_signal_relative', 'Low_log_diff', 'LogReturns_5', 'RSI_14_change', 'RSI_14_below_30', 'Open_log_diff', 'LogReturns_3']
+21:09:04 | INFO   | feature_filtering | ElasticNet (9 features): ['Range_relative', 'MACD_signal_relative', 'SMA_9_to_SMA_26', 'RSI_9', 'Low_log_diff', 'High_log_diff', 'RSI_14_below_30', 'SMA_9_to_SMA_12', 'RSI_14_change']
+21:09:04 | INFO   | feature_filtering | ExtraTrees (16 features): ['Close_to_EMA_26', 'LogReturns_5', 'EMA_9_to_EMA_26', 'RSI_9', 'MACD_signal_relative', 'SMA_9_to_SMA_26', 'RSI_14_below_30', 'RSI_14_change', 'Range_relative', 'Close_to_EMA_9', 'LogReturns_3', 'PctReturn_15', 'Open_log_diff', 'High_log_diff', 'Body_relative', 'Low_log_diff']
+21:09:04 | INFO   | feature_filtering | RandomForest (17 features): ['Close_to_EMA_26', 'SMA_9_to_SMA_26', 'RSI_9', 'MACD_histogram_relative', 'MACD_signal_relative', 'EMA_9_to_EMA_26', 'LogReturns_5', 'RSI_14_change', 'Close_to_EMA_9', 'PctReturn_15', 'MACD_slope', 'Body_relative', 'LogReturns_3', 'Open_log_diff', 'Low_log_diff', 'Range_relative', 'RSI_14_below_30']
+21:09:04 | INFO   | modeling | Ridge                | MAE: 0.008301 | n_features: 16
+21:09:04 | INFO   | modeling | ElasticNet           | MAE: 0.008253 | n_features: 9
+21:09:06 | INFO   | modeling | ExtraTrees           | MAE: 0.008130 | n_features: 16
+21:09:12 | INFO   | modeling | RandomForest         | MAE: 0.008110 | n_features: 17
+21:09:12 | INFO   | __main__ | Best on validation: RandomForest (MAE 0.008110)
+21:09:12 | INFO   | __main__ | 
+Test Data Results: 
+21:09:30 | INFO   | count_results |   ExtraTrees          : 1/5 folds, avg val MAE 0.011762
+21:09:30 | INFO   | count_results |   Ridge               : 2/5 folds, avg val MAE 0.009784
+21:09:30 | INFO   | count_results |   ElasticNet          : 1/5 folds, avg val MAE 0.008621
+21:09:30 | INFO   | count_results |   RandomForest        : 1/5 folds, avg val MAE 0.008110
+21:09:30 | INFO   | count_results | Champion: Ridge (2/5 folds, avg val MAE 0.009784)
+21:09:30 | INFO   | count_results | Stable features: 9/20 features appearing in >= 80% of folds
+21:09:30 | INFO   | __main__ | Using 9 stable features for final evaluation
+21:09:30 | INFO   | modeling | Ridge                | MAE: 0.007510 | n_features: 9
+21:09:31 | INFO   | __main__ | zero_return      | MAE 0.012675 | 1.69x model error
+21:09:31 | INFO   | __main__ | mean_target      | MAE 0.008254 | 1.10x model error
+21:09:31 | INFO   | __main__ | median_target    | MAE 0.007507 | 1.00x model error
