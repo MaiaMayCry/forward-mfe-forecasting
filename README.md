@@ -104,7 +104,6 @@ The model outperforms common naive prediction strategies by 10-79%:
 ## Limitations
 
 - The target is the maximum future return available during a window, best used as an indicator not a complete trading strategy
-- TimeSeriesSplit is used on RandomizedSearch but walk forward validation is missing on model evaluation
 - A relatively small amount of data for some models like XGBoost
 - Correlation filtering is arbitrary, meaning they are kept or removed by order of appearance
 
