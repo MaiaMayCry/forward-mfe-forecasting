@@ -7,9 +7,9 @@ import talib as ta
 
 log = logging.getLogger(__name__)
 
-def download_df(ticker, period):
+def download_df(ticker, period, timestamp):
     """get historical data for the ticker arg over the given period"""
-    filepath = f"data/yf_{ticker}_{period}.parquet"
+    filepath = f"data/yf_{ticker}_{period}_{timestamp}.parquet"
 
     # if file already exists
     if os.path.exists(filepath):
@@ -124,15 +124,19 @@ def create_label_column(df, window=5):
     return df.dropna(subset=["max_future_return"])
 
 
-def split_train_val_test_data(df, feature_cols, target_col, train_size=0.7, val_test_size=0.15, gap=5):
+def split_train_val_test_data(df, feature_cols, target_col, train_size=0.5, val_size=0.1, test_size=0.1, gap=5, train_end=None):
     """split dataframe into train, val, and test sets"""
-    train_len = int(train_size * len(df))
-    val_test_len = int(val_test_size * len(df))
-
+    if train_end is not None:
+        train_len = train_end
+    else:
+        train_len = int(train_size * len(df))
+    val_len = train_len + int(val_size * len(df))
+    test_len = val_len + int(test_size * len(df))
+    
     # remove rows that would cause data leakage between splits
     train_df= df.iloc[:train_len - gap]
-    val_df = df.iloc[train_len:train_len + val_test_len - gap]
-    test_df = df.iloc[train_len + val_test_len:]
+    val_df = df.iloc[train_len:val_len - gap]
+    test_df = df.iloc[val_len:test_len]
 
     X_train, y_train = train_df[feature_cols], train_df[target_col]
     X_val, y_val = val_df[feature_cols], val_df[target_col]
